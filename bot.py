@@ -81,8 +81,15 @@ def http_json(url: str, *, method: str = "GET", body: dict | None = None,
     if auth:
         headers["Authorization"] = f"Bearer {API_KEY}"
     req = urllib.request.Request(url, data=data, headers=headers, method=method)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode())
+    last_exc: Exception | None = None
+    for attempt in range(4):  # venue occasionally drops a connection
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode())
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"http {method} {url}: {last_exc}")
 
 
 def api(path: str, **kw) -> dict:
