@@ -21,7 +21,7 @@ more than it rewards raw return, so this bot is deliberately small:
 * Activity floor: until 12 fills are recorded, a minimum ~6% gross
   basket is maintained (in tranches) so the >=10 window-fill gate is
   cleared early, provided the split is not in loss-lock.
-* Orders are tranched (<= $2,500 buys) and every race order is tagged
+* Orders are tranched (<= $900 buys) and every race order is tagged
   client_order_id = mf1.<commit8>.<n> with a persisted, monotonic n
   that is also reconciled against the venue's order list on startup.
 * Flatten everything from 2026-12-22T20:30Z, stop at 21:10Z, so the
@@ -61,10 +61,10 @@ UNIVERSE = {
 }
 MIN_GROSS = 0.06          # activity-floor basket while fills < 12
 MIN_FILLS_TARGET = 12
-MAX_BUY_TRANCHE = 2500.0
-MAX_SELL_TRANCHE = 4000.0
-MIN_ORDER_USD = 400.0
-REBALANCE_USD = 700.0
+MAX_BUY_TRANCHE = 900.0   # small tranches: deployment itself clears the fill gate
+MAX_SELL_TRANCHE = 1500.0
+MIN_ORDER_USD = 250.0
+REBALANCE_USD = 350.0
 
 
 def log(msg: str) -> None:

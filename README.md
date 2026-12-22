@@ -29,7 +29,7 @@ return, so the book is deliberately small and steady:
 - Activity floor: a minimum ~6% gross basket in tranches until 12
   fills are recorded, clearing the >=10 window-fill gate early.
 - Every race order is tagged `mf1.<commit8>.<n>`; buys are tranched
-  at <= $2,500. The book is flattened from 2026-12-22T20:30Z so the
+  at <= $900. The book is flattened from 2026-12-22T20:30Z so the
   deadline reading sees cash.
 
 ## Files
